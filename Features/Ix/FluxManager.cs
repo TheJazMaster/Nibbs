@@ -20,7 +20,7 @@ public class FluxManager
 
     public static readonly string FluxenKey = "Fluxen";
 
-    public static PDamMod FluxDamageModifier;
+    public static PDamMod FluxDamageModifier = (PDamMod)2137401;
 
     public FluxManager() {
 		ModEntry.Instance.Harmony.TryPatch(
