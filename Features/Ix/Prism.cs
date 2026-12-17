@@ -237,6 +237,10 @@ public class PrismManager
 			static AAttack Flip(AAttack attack) {
 				if (attack.targetPlayer) attack.cardOnHit = null;
 				attack.targetPlayer = !attack.targetPlayer;
+				if (attack.targetPlayer && attack.dialogueSelector == null) {
+					if (attack.armorize) attack.dialogueSelector = ".SmartMirrorArmor";
+					else if (attack.weaken || attack.brittle || ModData.GetModDataOrDefault(attack, FluxManager.FluxenKey, false)) attack.dialogueSelector = ".StupidMirrorArmor";
+				}
 				return attack;
 			}
 		}

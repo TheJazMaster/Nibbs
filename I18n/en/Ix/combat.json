@@ -345,6 +345,32 @@
         ]
     },
 
+    "ArmorizedWithMirror": {
+        "Basic": [ [
+            {"Switch": [
+                {"Ix": [ "Ooh, smart thinking.", "smile" ] },
+                {"Ix": [ "Crystalized!", "smile" ] },
+                {"Ix": [ "Now THAT's worth getting hit by." ] },
+                {"Ix": [ "Sometimes it takes thinking outside the box.", "eyesclosed" ] }
+            ] },
+            {"Switch": [
+                {"Drake": [ "Yeah, I'm a bit of a genius sometimes.", "sly" ] },
+                {"Johnson": [ "What an investment!", "happy" ]}
+            ] }
+        ] ],
+        "Drake": [ [
+            {"Ix": [ "See, Drake? It's better to focus your aggression inward." ]},
+            {"Drake": [ "That's chump talk for \"Drake is cooler than me\".", "sly" ]}
+        ] ]
+    },
+    "WeakenedOrBrittledWithMirror": {
+        "Basic": [
+            [ "I would explain it, but I don't think you'd get it." ],
+            [ "These are advanced tactics." ],
+            [ "Everything has a reason.", "eyesclosed" ]
+        ]
+    },
+
     "PrismInMidrowSolo": {
         "Dizzy": [ [
             {"Dizzy": [ "Doubling our small attacks could really help our damage output." ] }

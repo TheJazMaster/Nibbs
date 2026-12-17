@@ -376,6 +376,25 @@ internal class IxCombatDialogue() : BaseDialogue(
 				oncePerCombat = true
 			}},
 
+			{"ArmorizedWithMirror", new StoryNode {
+				enemyShotJustHit = true,
+				lookup = [
+					"SmartMirrorArmor"
+				],
+				oncePerRunTags = [
+					"MirrorArmorize"
+				]
+			}},
+			{"WeakenedOrBrittledWithMirror", new StoryNode {
+				enemyShotJustHit = true,
+				lookup = [
+					"StupidMirrorArmor"
+				],
+				oncePerRunTags = [
+					"MirrorWeaken"
+				]
+			}},
+
 			{"PrismInMidrowSolo", new StoryNode {
 				allPresent = [],
 				anyDrones = [

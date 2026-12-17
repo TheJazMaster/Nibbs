@@ -18,7 +18,7 @@ public class ARefractedAttack : CardAction
 			}
 		}
 		foreach (AAttack attack in attacks.OfType<AAttack>()) {
-			attack.Begin(g, s, c);
+			c.BeginCardAction(g, attack);
 		}
         c.cardActions.Sort((e1, e2) => e1 is AStunPart ? -1 : (e2 is AStunPart ? 1 : 0));
         if (destroyAfter != null) {
