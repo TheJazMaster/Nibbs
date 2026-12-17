@@ -103,10 +103,10 @@ internal sealed class MoralHighGroundArtifact : Artifact, IRegisterableArtifact
 	public override void OnTurnEnd(State state, Combat combat)
 	{
 		foreach (Part part in combat.otherShip.parts) {
-			if (part.type == PType.empty) continue;
+			if (part.type == PType.empty || !(part.damageModifier == PDamMod.none || part.damageModifier == PDamMod.armor)) continue;
 
 			ModData.SetModData(part, Key(), part.damageModifier);
-			part.damageModifier = PDamMod.brittle;
+			part.damageModifier = PDamMod.weak;
 			part.brittleIsHidden = false;
 		}
 		Pulse();
