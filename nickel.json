@@ -1,7 +1,7 @@
 {
     "UniqueName": "TheJazMaster.Nibbs",
     "DisplayName": "Solar Core",
-    "Description": "Adds a new crewmate from the game Awesomenauts that focuses on Timestop and backtrackable movement.",
+    "Description": "Adds two new crewmates from the game Awesomenauts. One that focuses on Timestop and backtrackable movement, and one that focuses on attacking and defending through midrow.",
     "Version": "{{ModVersion}}",
     "RequiredApiVersion": "0.1.0",
     "EntryPointAssembly": "Nibbs.dll",
