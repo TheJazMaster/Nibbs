@@ -6,6 +6,7 @@ using TheJazMaster.Nibbs.Cards;
 using TheJazMaster.Nibbs.Artifacts;
 using TheJazMaster.Nibbs.Features.Ix;
 using TheJazMaster.Nibbs.Story.Ix;
+using System.Linq;
 
 namespace TheJazMaster.Nibbs.Characters;
 
@@ -27,8 +28,8 @@ public class IxManager
 	internal Status MidShieldStatus { get; }
 	internal Status PerseveranceStatus { get; }
 
-	internal Spr PrismSprite { get; }
-	internal Spr PerfectPrismSprite { get; }
+	internal List<Spr> PrismSprites { get; }
+	internal List<Spr> PerfectPrismSprites { get; }
 	internal Spr MirrorSprite { get; }
 
 

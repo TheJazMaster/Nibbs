@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Linq;
 using HarmonyLib;
+using Microsoft.Extensions.Logging;
 using Nickel;
 using TheJazMaster.Nibbs.Actions;
 using TheJazMaster.Nibbs.Artifacts;
@@ -101,6 +104,14 @@ public class PrismManager
 
 	public class Prism : RefractorStats
 	{
+		public double animDuration;
+		public double animOffset;
+
+		public Prism() {
+			animDuration = BaseAnimDuration * (0.85 + Mutil.NextRand()*0.3);
+			animOffset = Mutil.NextRand();
+		}
+
         public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
 			if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
 				return [
@@ -124,9 +135,25 @@ public class PrismManager
 
         public override Spr? GetIcon(StuffBase stuff) => IxManager.PrismIcon;
 
+		private const double BaseAnimDuration = 7;
+		private const double Cutoff = .71;
+		private const double Steepness = 1.04;
+		private List<Spr> GetSprs() => IxManager.PrismSprites;
+
+		internal static (int, double) GetPrismAnimationProgress(double time, double duration, double cutoff, double steepness, int sprCount, int cycles) {
+			// A nice curve, normalized to [-1, 1]
+			double progress = Math.Atan(steepness*(time % duration - duration/2)) * 2 / Math.PI;
+			// Extend the curve, clamp what goes over and stretch to [0, 1/cycles]
+			progress = (Math.Clamp(progress/cutoff, -1, 1) + 1) / (2*cycles);
+			// Add a fraction based on which cycle this is
+			progress += ((int)(time/duration % cycles)) * (1.0/cycles);
+			// Return nearest valid integer for frame number
+			return ((int)((progress * sprCount + 0.5) % sprCount), progress % 1);
+		}
 		public override void Render(G g, Vec v, StuffBase stuff)
 		{
-			stuff.DrawWithHilight(g, IxManager.PrismSprite, v + stuff.GetOffset(g), Mutil.Rand(stuff.x + 0.1) > 0.5, stuff.targetPlayer);
+			(int animationFrame, _) = GetPrismAnimationProgress(g.time, animDuration, Cutoff, Steepness, GetSprs().Count, 2);
+			stuff.DrawWithHilight(g, GetSprs()[animationFrame], v + stuff.GetOffset(g));
 		}
 
 		public override List<Tooltip> GetTooltips(StuffBase stuff) => [
@@ -143,6 +170,11 @@ public class PrismManager
 
 	public class PerfectPrism : Prism
 	{
+		public PerfectPrism() {
+			animDuration = BaseAnimDuration * (0.85 + Mutil.NextRand()*0.3);
+			animOffset = Mutil.NextRand();
+		}
+
 		public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
 			if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
 				return [
@@ -161,9 +193,17 @@ public class PrismManager
 
         public override Spr? GetIcon(StuffBase stuff) => IxManager.PerfectPrismIcon;
 
+		private const double BaseAnimDuration = 5;
+		private const double Cutoff = .6;
+		private const double Steepness = 4.8;
+		private readonly Color glowColor = new("ffae00");
+		private List<Spr> GetSprs() => IxManager.PerfectPrismSprites;
 		public override void Render(G g, Vec v, StuffBase stuff)
 		{
-			stuff.DrawWithHilight(g, IxManager.PerfectPrismSprite, v + stuff.GetOffset(g), Mutil.Rand(stuff.x + 0.1) > 0.5, stuff.targetPlayer);
+			(int animationFrame, double progress) = GetPrismAnimationProgress(g.time, animDuration, Cutoff, Steepness, GetSprs().Count, 1);
+			double progressSquared = progress-0.5; progressSquared *= progressSquared*4;
+			Glow.Draw(g.boxes.Last().rect.xy + stuff.GetGetRect().CenterOffset() - new Vec(0, 1), 40 - 5*progressSquared, glowColor.gain(0.3));
+			stuff.DrawWithHilight(g, GetSprs()[animationFrame], v + stuff.GetOffset(g));
 		}
 
 		public override List<Tooltip> GetTooltips(StuffBase stuff) => [
