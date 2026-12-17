@@ -32,6 +32,9 @@ public class IxManager
 	internal List<Spr> PerfectPrismSprites { get; }
 	internal Spr MirrorSprite { get; }
 
+	internal Spr CardBorderUncommon { get; }
+	internal Spr CardBorderRare { get; }
+
 
 
 	internal static IReadOnlyList<Type> IxCardTypes { get; } = [
@@ -110,9 +113,20 @@ public class IxManager
 		
 		DestroyPrismsIcon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Icons/DestroyPrisms.png")).Sprite;
 		
-		PrismSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Midrow/Prism.png")).Sprite;
-		PerfectPrismSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Midrow/PerfectPrism.png")).Sprite;
+		PrismSprites = Enumerable.Range(1, 100)
+			.Select(i => package.PackageRoot.GetRelativeFile($"Sprites/Midrow/Prism{i}.png"))
+			.TakeWhile(f => f.Exists)
+			.Select(f => helper.Content.Sprites.RegisterSprite(f).Sprite)
+			.ToList();
+		PerfectPrismSprites = Enumerable.Range(1, 100)
+			.Select(i => package.PackageRoot.GetRelativeFile($"Sprites/Midrow/PerfectPrism{i}.png"))
+			.TakeWhile(f => f.Exists)
+			.Select(f => helper.Content.Sprites.RegisterSprite(f).Sprite)
+			.ToList();
 		MirrorSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Midrow/Mirror.png")).Sprite;
+
+		CardBorderUncommon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Characters/Ix/IxCardBorderUncommon.png")).Sprite;
+		CardBorderRare = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Characters/Ix/IxCardBorderRare.png")).Sprite;
 
 		_ = new IxStatusManager();
 		_ = new AffectDamageDoneManager();
@@ -146,10 +160,19 @@ public class IxManager
 			}
 		);
 		IxDeck = IxCharacter.Configuration.Deck;
+		helper.Content.Decks.LookupByDeck(IxDeck)!.Amend(new() {
+			ShineColorOverride = new() { Value = _ => new Color(0,0,0) },
+			CardFrameOverride = new() { Value = args => args.Card.GetMeta().rarity switch {
+				Rarity.rare => CardBorderRare,
+				Rarity.uncommon => CardBorderUncommon,
+				_ => args.DefaultFrameSprite
+			}}
+		});
 
 		caller.RegisterAnimation(IxDeck, "Ix", "squint");
 		caller.RegisterAnimation(IxDeck, "Ix", "gameover");
 		caller.RegisterAnimation(IxDeck, "Ix", "eyesclosed");
+		caller.RegisterAnimation(IxDeck, "Ix", "glare");
 		caller.RegisterAnimation(IxDeck, "Ix", "reading");
 		caller.RegisterAnimation(IxDeck, "Ix", "aghast");
 		caller.RegisterAnimation(IxDeck, "Ix", "smile");
