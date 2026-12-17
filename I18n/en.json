@@ -11,7 +11,7 @@
             "name": "Ix",
             "description": [
                 "<c=22cf3a>IX</c>",
-                "An environmentalist interloper. Arguably an ecoterrorist. Defends against <c=keyword>midrow</c> damage, punishes enemy aggression and <c=keyword>splits attacks</c> in two."
+                "An environmentalist. Arguably ecoterrorist. Defends against <c=keyword>midrow</c> damage, punishes enemy aggression and <c=keyword>splits attacks</c> in two."
             ]
         }
     },
@@ -176,7 +176,7 @@
             },
             "MoralHighGround": {
                 "name": "MORAL HIGH GROUND",
-                "description": "When it's not your turn, all enemy parts are <c=parttrait>weak</c>."
+                "description": "When it's not your turn, all enemy <c=parttrait>armored</c> and <c=parttrait>unmodified</c> parts are <c=parttrait>weak</c>."
             },
 
             "PeaceSign": {
@@ -382,15 +382,10 @@
                 "name": "Nature's Shield"
             },
             "InnerPeace": {
-                "name": "Inner Peace",
-                "description": {
-                    "None": "Draw {{Count}} cards. Discard all cards with <c=damage>attacks</c>.",
-                    "A": "Draw {{Count}} cards. Discard all cards with <c=damage>attacks</c>.",
-                    "B": "Discard all cards with <c=damage>attacks</c>. Draw {{Count}} cards."
-                }
+                "name": "Inner Peace"
             },
             "Harden": {
-                "name": "Harden"
+                "name": "Crystalize"
             },
             "Sabotage": {
                 "name": "Sabotage"
