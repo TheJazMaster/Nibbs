@@ -38,7 +38,8 @@ internal sealed class SpacePrismCard : Card, IRegisterableCard
 	public override CardData GetData(State state) => new() {
 		cost = 1,
 		exhaust = upgrade == Upgrade.B,
-		flippable = true
+		flippable = true,
+		artTint = "808080"
 	};
 
     public override List<CardAction> GetActions(State s, Combat c) => upgrade switch {
@@ -403,7 +404,8 @@ internal sealed class PrismArrayCard : Card, IRegisterableCard
 	public override CardData GetData(State state) => new() {
 		cost = 1,
 		flippable = true,
-		exhaust = upgrade != Upgrade.A
+		exhaust = upgrade != Upgrade.A,
+		artTint = "808080"
 	};
 
     public override List<CardAction> GetActions(State s, Combat c) => upgrade switch {
@@ -612,7 +614,8 @@ internal sealed class WeighPerspectivesCard : Card, IRegisterableCard
 	public override CardData GetData(State state) => new() {
 		cost = upgrade == Upgrade.A ? 2 : 3,
 		flippable = true,
-		exhaust = true
+		exhaust = true,
+		artTint = "808080"
 	};
 
 	public override List<CardAction> GetActions(State s, Combat c) => [
