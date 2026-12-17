@@ -1,9 +1,9 @@
 {
     "ThatsALotOfDamageToThem_Multi_6": [
-        [ "It is preventative action.", "eyesclosed" ]
+        [ "It's preventative action.", "eyesclosed" ]
     ],
     "BanditThreats_Multi_0": [
-        [ "Missiles? That's sooo last century.", "eyesclosed" ]
+        [ "Missiles? That's sooo last millenium.", "eyesclosed" ]
     ],
     "SkunkFirstTurnShouts_Multi_0": [
         [ "No no, we're here for YOU.", "smile" ]
@@ -12,10 +12,10 @@
         [ "Are they biodegradable?", "squint" ]
     ],
     "Soggins_Missile_Shout_1": [
-        [ "This could pass as pertinent political commentary... if it weren't so stupid.", "squint" ]
+        [ "Is this some kind of political statement?", "squint" ]
     ],
     "SogginsEscape_1": [
-        [ "Remember: you reap what you sow." ]
+        [ "You reap what you sow, friend.", "smile" ]
     ],
     "SogginsEscapeIntent_1": [
         [ "Nobody ever said doing the right thing is easy." ]
@@ -27,13 +27,13 @@
         [ "I don't keep up with celebrities.", "squint" ]
     ],
     "LoseCharacterCard": [
-        [ "Who allowed THIS to happen?!", "aghast" ]
+        [ "How? This is so irresponsible!!", "aghast" ]
     ],
     "LoseCharacterCard_No": [
         [ "We're still in one piece, aren't we?" ]
     ],
     "GrandmaShop": [
-        [ "Do you have any... hm... you probably haven't heard of it.", "squint" ]
+        [ "Do you have any....... Hm, you probably haven't heard of it.", "squint" ]
     ],
     "CrystallizedFriendEvent": [
         [ "We must aid whenever we can.", "eyesclosed" ]
@@ -60,7 +60,7 @@
         [ "But I don't make enemies.", "squint" ]
     ],
     "EphemeralCardGift": [
-        [ "Hmmm, that's a lot to process...", "psychic" ]
+        [ "Strange brainwaves heading our way.", "psychic" ]
     ],
     "JustPlayedASashaCard_Multi_2": [
         [ "Oh, so we're supporting the sports-industrial complex now?", "squint" ]
@@ -69,7 +69,7 @@
         [ "I knew you had it in you, Drake." ]
     ],
     "WeJustGainedHeatAndDrakeIsHere_Multi_0": [
-        [ "Drake, you'll ruin my 100% organic wool scarf.", "glare" ]
+        [ "Drake! You'll ruin my 100% organic wool scarf.", "glare" ]
     ],
     "OverheatDrakesFault_Multi_9": [
         [ "Drake, have you thought this through?", "squint" ]

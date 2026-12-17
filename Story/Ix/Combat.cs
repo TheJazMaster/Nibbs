@@ -415,7 +415,7 @@ internal class IxCombatDialogue() : BaseDialogue(
 				],
 				oncePerCombatTags = [
 					"PrismButOverdrive"
-				]
+				],
 			}},
 			{"PrismButPowerdrive", new StoryNode {
 				anyDrones = [
@@ -450,8 +450,230 @@ internal class IxCombatDialogue() : BaseDialogue(
 					"PerfectPrismAndOverdrive"
 				]
 			}},
+			{"AdaptivePlating", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"AdaptivePlating"
+				],
+				hasArtifacts = [
+					"AdaptivePlating"
+				],
+			}.ApplyModData(StoryVarsManager.BattleTypeKey, BattleType.Elite)},
+			{"AresCannon", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"AresCannon"
+				],
+				hasArtifacts = [
+					"AresCannon"
+				],
+			}},
+			{"BerserkerDrive", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"BerserkerDrive"
+				],
+				hasArtifacts = [
+					"BerserkerDrive"
+				],
+			}},
+			{"BrokenGlasses", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRun = true,
+				hasArtifacts = [
+					"BrokenGlasses"
+				],
+			}},
+			{"CockpitTargetNoCockpit", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+      			enemyDoesNotHavePart = "cockpit",
+				hasArtifacts = [
+					"CockpitTarget"
+				],
+				oncePerRun = true
+			}},
+			{"DirtyEngines", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRun = true,
+				oncePerCombatTags = [
+					"DirtyEnginesComplaints"
+				],
+				hasArtifacts = [
+					"DirtyEngines"
+				],
+			}},
+			{"DirtyEnginesComplaints", new StoryNode {
+				oncePerCombatTags = [
+					"DirtyEnginesComplaints"
+				],
+				requiredScenes = [
+					"TheJazMaster.Nibbs::Ix_DirtyEngines"
+				],
+				hasArtifacts = [
+					"DirtyEngines"
+				],
+			}.ApplyModData(StoryVarsManager.MaxEnergyKey, 0)},
+			{"DronePiercer", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"DronePiercer"
+				],
+				hasArtifacts = [
+					"DronePiercer"
+				],
+			}},
+			{"EnergyRefund", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"EnergyEfficiency"
+				],
+				hasArtifacts = [
+					"EnergyRefund"
+				],
+			}},
+			{"EnergyPrep", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"EnergyEfficiency"
+				],
+				hasArtifacts = [
+					"EnergyPrep"
+				],
+			}},
+			{"HARDMODE", new StoryNode {
+				turnStart = true,
+				priority = true,
+				oncePerRunTags = [
+					"HARDMODE"
+				],
+				hasArtifacts = [
+					"HARDMODE"
+				],
+			}},
+			{"ShieldPrepIsGone", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"ShieldPrepIsGoneYouFool"
+				],
+				doesNotHaveArtifacts = [
+					"ShieldPrep",
+					"WarpMastery"
+				],
+			}},
+			{"Simplicity", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"SimplicityShouts"
+				],
+				hasArtifacts = [
+					"Simplicity"
+				],
+			}},
+			{"RevengeDrive", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"RevengeDriveShouts"
+				],
+				hasArtifacts = [
+					"RevengeDrive"
+				],
+			}},
+			{"ShieldMemory", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"ShieldMemoryShouts"
+				],
+				hasArtifacts = [
+					"ShieldMemory"
+				],
+			}},
+			{"StunCalibrator", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"StunCalibratorShouts"
+				],
+				hasArtifacts = [
+					"StunCalibrator"
+				],
+			}},
+			{"ThermoReactor", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"ThermoReactorShouts"
+				],
+				hasArtifacts = [
+					"ThermoReactor"
+				],
+				allPresent = [
+					TranslateChar("Ix"),
+					TranslateChar("Drake")
+				]
+			}},
+			{"TideRunner", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"TideRunner"
+				],
+				hasArtifacts = [
+					"TideRunner"
+				],
+			}},
+			{"HealingCrystals", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"HealingCrystalsShouts"
+				],
+				hasArtifacts = [
+					new HealingCrystalsArtifact().Key()
+				],
+			}},
+			{"MoralHighGround", new StoryNode {
+				turnStart = true,
+				oncePerRunTags = [
+					"MoralHighGroundShouts"
+				],
+				hasArtifacts = [
+					new MoralHighGroundArtifact().Key()
+				],
+			}},
+			{"PeacefulProtest", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"PeacefulProtestShouts"
+				],
+				hasArtifacts = [
+					new PeaceSignArtifact().Key()
+				],
+			}},
+			{"ConservationEffort", new StoryNode {
+				turnStart = true,
+				maxTurnsThisCombat = 1,
+				oncePerRunTags = [
+					"ConservationEffort"
+				],
+				hasArtifacts = [
+					new ConservationEffortArtifact().Key()
+				],
+			}},
 			
-
 
 			{"CatSummonIx", new StoryNode {
 				lookup = [

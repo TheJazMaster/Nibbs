@@ -21,7 +21,7 @@
             {"Cleo": [ "Didn't ask." ] },
             {"Jump": "NewShop" }
         ], [
-            {"Ix": [ "The fact that you provide your services for free is truly commendable, Cleo.", "smile" ] },
+            {"Ix": [ "Free services? That's truly commendable, Cleo.", "smile" ] },
             {"Cleo": [ "It's a temporary arrangement." ] },
             {"Jump": "NewShop" }
         ], [
@@ -37,13 +37,18 @@
 
     "RunStartFirst": {
         "Basic": [ [
+            {"Sound": "Story/BooksTeleport" },
+            {"Wait": 1 },
             {"Ix": [ "Aha! Finally face to face with the crew behind that wicked machine!" ]},
-            {"Ix": [ "I am Ix, and I cannot stand idly by as you recklessly pollute space and meddle with forces beyond your control.", "glare" ]},
-            {"Ix": [ "And so you will face... Hmmm... Where IS the Cobalt, actually?", "squint" ]},
+            {"Ix": [ "I am Ix!", "glare" ]},
+            {"Ix": [ "And I will not stand idly by as you recklessly pollute space and meddle with forces beyond your control!", "glare" ]},
+            {"Ix": [ "And so you and the Cobalt will face... Hmmm...", "squint" ]},
+            {"Wait": 2 },
+            {"Ix": [ "Where IS the Cobalt, actually?", "squint" ]},
             {"CAT": [ "Sorry, buddy, we're in a time loop now. We're trying to get to the Cobalt so that we can blow it up." ]},
-            {"Ix": [ "Hmmm... As an empath, I can tell you are telling the truth.", "psychic" ]},
-            {"Ix": [ "But then... what's the point of me being here?", "sad" ]},
-            {"CAT": [ "I dunno! You can go help us blow it up if you're gonna be here anyway." ]},
+            {"Ix": [ "Hmmm... As an empath, I can tell you are speaking the truth.", "psychic" ]},
+            {"Ix": [ "But then... what am I here for?", "sad" ]},
+            {"CAT": [ "I dunno! You can go help us blow it up if you're sticking around anyway." ]},
             {"Ix": [ "Hmmm, good idea! I'll demonstrate what I had planned.", "smile" ]}
         ] ]
     },
@@ -54,14 +59,103 @@
             {"Ix": [ "Oh, you poor soul, lashing out against us. I know there is a great turmoil hidden within you, and it is blinding you.", "eyesclosed" ]},
             {"Ix": [ "You may think naught of your acts of violence and appalling pollution footprint, but the world weeps over your callousness.", "eyesclosed" ]},
             {"Ix": [ "However, it is never too late to turn to the right path. Lay down your arms and join the side of peace, where you will be forgiven.", "smile" ]},
-            {"Smiff": [ "What? I don't care about any of that, I'm here to blow you guys up!" ]},
+            {"Smiff": [ "What??" ]},
+            {"Smiff": [ "I don't care about any of that, I'm here to blow you guys up!" ]},
             {"Ix": [ "Let's hope your ship is biodegradable.", "smile" ]},
-            {"Smiff": [ "Huh?", "nervous" ]}
+            {"Smiff": [ "Huh?", "nervous" ]},
         ] ]
     },
 
-    "IsaacPolluting_1": {
+    "AfterCrystal": {
+        "Peri": [ [
+            {"Ix": [ "...", "sad" ]},
+            {"Wait": 1 },
+            {"Peri": [ "Is something wrong?" ]},
+            {"Ix": [ "Nothing. Just homesick.", "eyesclosed" ]},
+            {"Ix": [ "Luxor was full of the most beautiful crystals." ]},
+            {"Peri": [ "Why did you leave?" ]},
+            {"Ix": [ "One cannot stay idle forever. The universe needed my help." ]},
+            {"Ix": [ "I've travelled to hundreds of places now, but I haven't found anything quite as sublime as my homeworld.", "eyesclosed" ]},
+            {"Peri": [ "Yeah, that feeling never really goes away.", "nap" ]},
+            {"Peri": [ "That's why I carry a memento of my home with me." ]},
+            {"Ix": [ "You didn't strike me as the sentimental type, Peri.", "smile" ]},
+            {"Peri": [ "That's because professionalism comes first." ]},
+            {"Peri": [ "Speaking of which: take your station. We're about to jump.", "vengeful" ]},
+            {"Ix": [ "Understood." ]}
+        ] ]
+    },
+
+    "Jumbo": {
         "Basic": [ [
+            {"miner": [ "Found you." ]},
+            {"Ix": [ "Wait! There's no need for violence.", "aghast" ]},
+            {"Ix": [ "I'm certain we can come to a peaceful resolution." ]},
+            {"miner": [ "Sure. Can you pay off your bounty?" ]},
+            {"Ix": [ "I don't use money, for it is the root of all evil nowadays.", "eyesclosed" ]},
+            {"miner": [ "Uh-huh." ]}
+        ] ]
+    },
+
+    "Knight_1": {
+        "Basic": [ [
+            {"knight": [ "Halt! Glorious battle awaits us!" ]},
+            {"Ix": [ "Is such needless violence truly necessary?", "squint" ]},
+            {"knight": [ "Yes! Declining a duel is against the terms and conditions of knighthood!" ]},
+            {"knight": [ "I wish I had read the fine print!" ]}
+        ] ]
+    },
+    "Knight_2": {
+        "Basic": [ [
+            {"knight": [ "Noble warriors! Let us cross swords!" ]},
+            {"Ix": [ "Excuse me, but how is this meaningfully morally different from simply attacking us?", "glare" ]},
+            {"knight": [ "Ye get honor from winning!" ]},
+            {"knight": [ "Also ye needn't slay me." ]},
+            {"Ix": [ "But you can slay us?", "squint" ]},
+            {"knight": [ "Refer to the terms and conditions." ]}
+        ] ]
+    },
+    "Knight_Midfight": {
+        "Basic": [ [
+            {"knight": [ "What say ye, warriors? Will you <c=keyword>spare me</c>? So long as we don't hit one another's weak points." ]}
+        ] ]
+    },
+
+    "StartZ1": {
+        "Max": [ [
+            {"Max": [ "Yo, I like your scarf.", "neutral", "n" ]},
+            {"Ix": [ "Oh, thanks. It's 100% organic, fair trade, suffering-free fiber.", "eyesclosed", "f" ]},
+            {"Max": [ "Oh. Uh, cool.", "squint", "n" ]},
+            {"Ix": [ "...", "eyesclosed", "f" ]},
+            {"Ix": [ "...Just... \"cool\"?", "squint", "f" ]},
+            {"Max": [ "Yeah... it's kind of a \"didn't ask\" situation.", "mad", "n" ]},
+            {"Ix": [ "Well... I just thought I should let you know...", "eyesclosed", "f" ]},
+            {"Max": [ "Cool.", "squint", "n" ]},
+            {"Ix": [ "...", "glare", "f" ]}
+        ] ]
+    },
+
+    "StartZ2": {
+        "Basic": [ [
+            {"Ix": [ "Did you know? This sector used to be the home of a cosmic species of shrimp!", "reading" ]},
+            {"Ix": [ "They would orbit around planets and soak up solar radiation to survive." ]},
+            {"CAT": [ "That's cool! What happened to them?" ]},
+            {"Ix": [ "They were hunted to extinction by poachers for their meat.", "sad" ]},
+            {"CAT": [ "Ah. Bummer.", "squint" ]},
+            {"Ix": [ "Yes. This sector has quite the storied history.", "eyesclosed" ]},
+            {"Ix": [ "For example, did you know that it's the birthplace of the black hole reactor technology?", "reading" ]},
+            {"CAT": [ "Really? I've never heard anything about it." ]},
+            {"Ix": [ "That's because the entire planet that invented it was erased in an instant by the reactor melting down.", "sad" ]},
+            {"CAT": [ "Oh. That's incredibly morbid.", "squint" ]},
+            {"CAT": [ "Do you have any less depressing fun facts?", "grumpy" ]},
+            {"Ix": [ "Sure! Did you know that a planet in this sector bred and sheltered the largest population of endangered Kuri Mammoths ever recorded?", "reading" ]},
+            {"CAT": [ "That's pretty impressive! Which one?" ]},
+            {"Ix": [ "...", "sad" ]},
+            {"CAT": [ "Oh come on!", "grumpy" ]}
+        ] ]
+    },
+
+    "StartZ3": {
+        "Isaac": [ [
             {"Ix": [ "Isaac, I do not wish to rock the boat, but I cannot stay silent on this any longer.", "eyesclosed" ]},
             {"Isaac": [ "Oh? Is something wrong?" ]},
             {"Ix": [ "Yes! How can you so carelessly launch drones into space, only to let them break apart and spread hazardous debris ALL over the sector?", "aghast" ]},
@@ -71,7 +165,79 @@
             {"Isaac": [ "Well, it's harmless, right? Probably. I'm not an expert on time loops ethics.", "shy" ]},
             {"Ix": [ "Well neither am I, but I MUST put my foot down!", "glare" ]},
             {"Ix": [ "I have decided...", "eyesclosed" ]},
+            {"Wait": 1.5},
             {"Ix": [ "...that I need to think about this more.", "squint" ]},
+        ] ]
+    },
+
+    "IsaacPolluting_2": {
+        "Basic": [ [
+            {"Ix": [ "Alright, Isaac, I have made up my mind.", "eyesclosed" ]},
+            {"Isaac": [ "Huh? About what?" ]},
+            {"Ix": [ "The drones! The drones you keep carelessly launching to their doom?", "glare" ]},
+            {"Isaac": [ "Oh, that.", "squint" ]},
+            {"Ix": [ "I have decided that a time loop makes for extenuating circumstances. You may launch them as needed.", "eyesclosed" ]},
+            {"Isaac": [ "Well, yeah, that's -" ]},
+            {"Ix": [ "But! You will have to stop immediately after we're out. No more drone littering.", "eyesclosed" ]},
+            {"Isaac": [ "That seems like a harsh restriction for a drone specialist.", "squint" ]},
+            {"Ix": [ "You have to promise. It's for the environment." ]},
+            {"Isaac": [ "...", "squint" ]},
+            {"Ix": [ "..." ]},
+            {"Isaac": [ "...", "squint" ]},
+            {"Ix": [ "...", "sad" ]},
+            {"Ix": [ "I'll... let you meditate on it.", "sad" ]}
+        ] ]
+    },
+
+    "IsaacPolluting_3": {
+        "Basic": [ [
+            {"Isaac": [ "Listen, about the drones...", "squint" ]},
+            {"Ix": [ "Oh, will you be cutting down on their usage?", "smile" ]},
+            {"Isaac": [ "No?", "squint" ]},
+            {"Isaac": [ "Come on, it's not like I want them to get destroyed.", "squint" ]},
+            {"Isaac": [ "I try my best to protect them, especially the named ones.", "shy" ]},
+            {"Isaac": [ "And, I mean, if you helped me keep them intact more, I'd be littering a lot less." ]},
+            {"Ix": [ "You want my help to stop you from littering?", "squint" ]},
+            {"Ix": [ "But... why should it be my responsibility?", "sad" ]},
+            {"Isaac": [ "Well, we're in this together, right? And we both want the same thing.", "shy" ]},
+            {"Isaac": [ "So just... help me out a little? For the greater good?" ]},
+            {"Wait": 1 },
+            {"Ix": [ "...", "eyesclosed" ]},
+            {"Ix": [ "...It appears I have forgotten to practice what I preach.", "eyesclosed" ]},
+            {"Ix": [ "...", "eyesclosed" ]},
+            {"Ix": [ "If you'll give your best effort at drone conservation...", "eyesclosed" ]},
+            {"Ix": [ "...then I'll gladly give you mine.", "smile" ]}
+        ] ]
+    },
+
+    "BuriedRelic": {
+        "Basic": [ [
+            {"stone": [ "This is not a place of honor... No highly esteemed deed is commemorated here..." ] },
+            {"Ix": [ "What a solemn reminder.", "eyesclosed" ]},
+            {"Ix": [ "Very well. We will leave you to rest.", "eyesclosed" ]},
+            {"CAT": [ "Uh, no? There's an artifact in there! We're going in!", "squint" ]},
+            {"Ix": [ "What!? Have we no shame!?", "aghast" ]},
+            {"Ix": [ "Are we nothing more than grave robbers and common interlopers?", "aghast" ]},
+            {"CAT": [ "I'd say we're actually pretty cool and distinguished interlopers." ]},
+            {"Ix": [ "Ah.", "eyesclosed" ]},
+            {"Wait": 2},
+            {"Ix": [ "So what's inside there?", "smile" ]},
+            {"CAT": [ "Better brace yourself!" ]}
+        ] ]
+    },
+
+    "RiggsAfterEvilRiggs": {
+        "Basic": [ [
+            {"Ix": [ "Say, do you often fight evil clones of yourselves?", "squint" ] },
+            {"Riggs": [ "No, this is the first one, actually." ] },
+            {"Ix": [ "Oh, I was hoping you could relate.", "eyesclosed" ] },
+            {"Ix": [ "A big chunk of my youth was spent ceaselessly fighting recolored duplicates of myself and my teammates." ] },
+            {"Riggs": [ "Sounds pretty cool!" ] },
+            {"Ix": [ "It was, but..." ] },
+            {"Ix": [ "...come to think of it, that whole situation makes zero sense.", "squint" ] },
+            {"Riggs": [ "Sense goes out the window when clones are involved." ] },
+            {"Riggs": [ "Maybe your clone was trying to teach you something? It's like an internal conflict.", "banana" ] },
+            {"Ix": [ "Riggs, you will make a great philosopher one day.", "eyesclosed" ] }
         ] ]
     },
 }

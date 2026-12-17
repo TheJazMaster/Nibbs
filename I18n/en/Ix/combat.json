@@ -78,7 +78,7 @@
     },
     "IxMissed": {
         "Basic": [
-            [ "...The light was in my eyes.", "sad" ],
+            [ "...The light was in my eyes." ],
             [ "I have chosen mercy." ],
             [ "Ugh, can't believe I'm wasting energy.", "sad" ]
         ]
@@ -89,7 +89,56 @@
             [ "Alright, no more holding back.", "glare" ],
             [ "You messed with the wrong rock.", "glare" ],
             [ "I will fight for as long as I live.", "glare" ]
-        ]
+        ],
+        "Dizzy": [ [
+			{"Dizzy": [ "Guys, we need more shields.", "serious" ] },
+			{"Ix": [ "Let nothing through.", "glare" ] }
+        ] ],
+        "Riggs": [ [
+ 			{"Ix": [ "We can't let these polluters win.", "glare" ] },
+ 			{"Riggs": [ "Uh, sure! I can match that vibe." ] }
+        ] ],
+        "Peri": [ [
+			{"Peri": [ "This isn't working.", "panic" ] },
+			{"Ix": [ "Strike harder.", "glare" ] }
+        ] ],
+        "Isaac": [ [
+			{"Ix": [ "Fear not, we'll return to the earth.", "eyesclosed" ] },
+			{"Isaac": [ "Or... space, I guess.", "shy" ] }
+        ] ],
+        "Drake": [ [
+			{"Drake": [ "Heh, under pressure is how I work best.", "sly" ] },
+			{"Ix": [ "Or how you crack.", "sad" ] }
+        ] ],
+        "Books": [ [
+			{"Books": [ "By our crystals combined!", "plan" ] },
+			{"Ix": [ "We will not crack!", "glare" ] }
+        ] ],
+        "CAT": [ [
+			{"CAT": [ "Guys, we're in a tight spot!" ] },
+			{"Ix": [ "Then let's make our last stand.", "glare" ] }
+        ] ],
+        "Eddie": [ [
+			{"Ix": [ "It is our moral imperative to keep fighting.", "glare" ] },
+			{"Eddie": [ "Could I get a second opinion?", "squint" ] }
+        ] ],
+        "Johnson": [ [
+			{"Johnson": [ "Our value's tanking." ] },
+			{"Ix": [ "Oh please, we're priceless.", "glare" ] }
+        ] ],
+        "Nola": [ [
+			{"Ix": [ "Everyone! Stay strong!", "glare" ] },
+			{"Nola": [ "Boosting morale is great, but we still need you to block.", "squint" ] }
+        ] ],
+        "Ilya": [ [
+			{"Ilya": [ "Down in flames..." ] },
+			{"Ix": [ "The circle of life.", "eyesclosed" ] }
+        ] ],
+        "Jost": [ [
+			{"Jost": [ "It's not over yet, aye?" ] },
+			{"Ix": [ "Indeed.", "smile" ] }
+        ] ]
+
     },
     "HitArmor": {
         "Basic": [
@@ -98,12 +147,12 @@
     },
     "HitArmorALot": {
         "Basic": [
-            [ "No, we can't bore through their armor." ]
+            [ "We certainly can't bore through their armor.", "squint" ]
         ]
     },
     "UsedArmor": {
         "Basic": [
-            [ "Organics are so easily impressed by simple armor plating.", "eyesclosed" ]
+            [ "Organics are so easily impressed by some primitive armor plating.", "eyesclosed" ]
         ]
     },
     "UsedArmorALot": {
@@ -119,7 +168,8 @@
     },
     "EmptyHandInsaneTurn": {
         "Basic": [
-            [ "Now THAT's activism." ]
+            [ "Now THAT's activism." ],
+            [ "Efficient!", "smile" ]
         ]
     },
     "TrashHand": {
@@ -250,7 +300,7 @@
     },
     "ThereIsSecretBrittlePoint": {
         "Basic": [
-            [ "I can't stand prospecting... except prospecting for a brittle point." ],
+            [ "I can't stand prospecting... except prospecting for a brittle point." ]
         ]
     },
     "IonConverter": {
@@ -354,7 +404,7 @@
             ] }
         ] ],
         "Max": [ [
-            {"Max": [ "I'll let the rest of you deal with the prisms. I'm not really an attack guy." ]},
+            {"Max": [ "I'll let the rest of you deal with the prisms. I'm not really an attack guy." ]}
         ], [
             {"Max": [ "Heads up, keep in mind where refracted attacks are gonna end up." ]},
             {"Switch": [
@@ -370,7 +420,7 @@
             ] }
         ]],
         "Books": [ [
-            {"Books": [ "Wow! That crystal is so pretty I wanna shoot it!", "paws" ]},
+            {"Books": [ "Wow! That crystal is so pretty I wanna shoot it!", "paws" ]}
         ], [
             {"Books": [ "There! Let's shoot the crystal!" ]},
             {"Switch": [
@@ -579,7 +629,8 @@
                 {"Johnson": [ "Incredible, these optic devices can MULTIPLY our profits!", "happy" ]},
                 {"Johnson": [ "We should cash out on that prismatic shard while we can!", "happy" ]},
                 {"Johnson": [ "The surplus value we can generate with this prism is truly remarkable!", "happy" ]},
-                {"Johnson": [ "Goodness, these prisms will be the newest business sensation!", "happy" ]}
+                {"Johnson": [ "Goodness, these prisms will be the newest business sensation!", "happy" ]},
+                {"Johnson": [ "The focus group results on these prisms are looking promising!", "happy" ]}
             ] },
             {"Switch": [
                 {"Ix": [ "Ugh, please stop talking.", "glare" ]},
@@ -592,24 +643,231 @@
             ] }
         ] ],
         "Nibbs": [ [
-            {"": [ "" ] },
-            {"Ix": [ "" ]}
+            {"Ix": [ "I need you to pay close attention to that prism, my friend." ]},
+            {"Nibbs": [ "Mrph! It's very distracting!" ] }
         ], [
-            {"Ix": [ "" ]},
-            {"": [ "" ] }
-        ] ],
+            {"Ix": [ "Nibbs, you know what to do." ]},
+            {"Nibbs": [ "Double claw strike!" ] }
+        ] ]
+    },
+    "EnemyPowerdriveIntoMirror": {
+        "Basic": [
+            [ "Take some time to reflect." ],
+            [ "The only person you will destroy is yourself." ],
+            [ "You violence will be your undoing." ]
+        ]
+    },
+    "PrismButOverdrive": {
+        "Basic": [ [
+            {"Switch": [
+                {"Ix": [ "Overdrive? No thanks, I prefer refractive devices.", "squint" ] },
+                {"Ix": [ "You know that prisms are more energy-friendly than overdrive, right?", "squint" ] },
+                {"Ix": [ "This overdrive was unnecessary, my friends.", "eyesclosed" ] },
+                {"Ix": [ "We need no overdrive. We are content without it." ] }
+            ] },
+            {"Switch": [
+                {"Drake": [ "Who asked?", "squint" ] },
+                {"Drake": [ "Nobody asked?", "squint" ] },
+                {"Peri": [ "Let me handle these things.", "squint" ] },
+                {"Peri": [ "Speak for yourself." ] },
+                {"Jost": [ "Nonsense." ] },
+                {"Jost": [ "You're a strange fellow.", "squint" ] },
+                {"Ilya": [ "Sounds gallant." ] },
+                {"Ilya": [ "The results speak for themselves." ] },
+                {"Isabelle": [ "Agree to disagree.", "snide" ] },
+                {"Isabelle": [ "Yeah, sure, if you want a handicap that badly.", "snide" ] },
+                {"Eddie": [ "What? But overdrive rules!", "squint" ] },
+                {"Nibbs": [ "You're not making any sense!", "serious" ] }
+            ] }
+        ] ]
+    },
+    "PrismButPowerdrive": {
+        "Basic": [ [
+            {"Switch": [
+                {"Ix": [ "Powerdrive? No thanks, I prefer refractive devices.", "squint" ] },
+                {"Ix": [ "You know that prisms are MUCH more energy-friendly than powerdrive, right?", "squint" ] },
+                {"Ix": [ "This powerdrive was unnecessary, my friends.", "eyesclosed" ] },
+                {"Ix": [ "We need no powerdrive. We are content without it." ] }
+            ] },
+            {"Switch": [
+                {"Drake": [ "Who asked?", "squint" ] },
+                {"Drake": [ "Nobody asked?", "squint" ] },
+                {"Peri": [ "Let me handle these things.", "squint" ] },
+                {"Peri": [ "Speak for yourself." ] },
+                {"Jost": [ "Nonsense." ] },
+                {"Jost": [ "You're a strange fellow.", "squint" ] },
+                {"Ilya": [ "Sounds gallant." ] },
+                {"Ilya": [ "The results speak for themselves." ] },
+                {"Isabelle": [ "Agree to disagree.", "snide" ] },
+                {"Isabelle": [ "Yeah, sure, if you want a handicap that badly.", "snide" ] },
+                {"Eddie": [ "What? But powerdrive giga-rules!", "squint" ] },
+                {"Books": [ "But... we're boosting our crystal power!", "squint" ] },
+                {"Nibbs": [ "You're not making any sense!", "serious" ] }
+            ] }
+        ] ]
+    },
+    "PerfectPrismAndOverdrive": {
+        "Basic": [
+            [ "Let's make the most of this overdrive." ],
+            [ "Now they'll see the light." ],
+            [ "Twice the power, double the fun!" ]
+        ]
+    },
+    "PerfectPrismAndPowerdrive": {
+        "Basic": [
+            [ "Let's make the most of this powerdrive." ],
+            [ "Now they'll see the light." ],
+            [ "Twice the power, double the fun!" ]
+        ]
+    },
+    "AdaptivePlating": {
+        "Basic": [
+            [ "We will fertilize our hull with your corpse.", "eyesclosed" ]
+        ]
+    },
+    "AresCannon": {
+        "Basic": [
+            [ "Ugh, I object to us even flying this ship.", "sad" ]
+        ]
+    },
+    "BerserkerDrive": {
+        "Basic": [
+            [ "Friend, let us offer a peaceful resolu... hey what's this \"Berserker Drive\" doing on our ship?", "squint" ]
+        ]
+    },
+    "BrokenGlasses": {
+        "Basic": [
+            [ "...This is not clean energy.", "sad" ]
+        ]
+    },
+    "CockpitTargetNoCockpit": {
+        "Basic": [
+            [ "Our foe is faceless. Or rather... cockpitless." ]
+        ]
+    },
+    "DirtyEngines": {
+        "Basic": [
+            [ "EXCUSE ME? Who picked up these engines?", "glare" ],
+            [ "Oh I'm sorry, I didn't realize we were brutish polluters!", "glare" ],
+            [ "By my crystals! Can't you see the emissions!?", "glare" ],
+            [ "Oh, sorry, I seem to have left my monocle and cartoonish cigar at home.", "glare" ]
+        ]
+    },
+    "DirtyEnginesComplaints": {
+        "Basic": [
+            [ "I don't feel good using this dirty energy.", "sad" ],
+            [ "...How will I ever make up for this carbon footprint?", "reading" ],
+            [ "For every energy we spend, a tree dies.", "sad" ],
+            [ "Our success is built on the graves of those past and to come.", "sad" ],
+            [ "Sure, keep using the engines, what does it matter anymore.", "sad" ],
+            [ "I'll make it up next loop, that's a promise.", "eyesclosed" ],
+            [ "I need to wash my hands after this.", "sad" ],
+            [ "All my power-saving... wasted...", "sad" ],
+            [ "Could we try solar power next time?", "sad" ],
+            [ "Was it worth it?", "sad" ],
+            [ "The emission readings are... concerning.", "sad" ],
+            [ "...The dinosaurs died for this.", "sad" ],
+            [ "This energy was unnecessary!", "sad" ],
+            [ "How much fuel could a fuelship ship before it hears the earth crying?", "eyesclosed" ]
+        ]
+    },
+    "DronePiercer": {
+        "Basic": [ [
+            {"Ix": [ "Why does the Drone Piercer work on my refractors?", "squint" ] },
+            {"Isaac": [ "Oh, I should look into that later.", "writing" ] }
+        ] ]
+    },
+    "EnergyRefund": {
+        "Basic": [
+            [ "I'm glad we're finally improving our energy efficiency." ]
+        ]
+    },
+    "EnergyPrep": {
+        "Basic": [
+            [ "I'm glad we're finally improving our energy efficiency." ]
+        ]
+    },
+    "HARDMODE": {
+        "Basic": [
+            [ "I'm getting bad vibes about this loop.", "psychic" ]
+        ]
+    },
+    "ShieldPrepIsGone": {
+        "Basic": [
+            [ "We seem ill-prepared. Even more so than usual.", "sad" ]
+        ]
+    },
+    "Simplicity": {
+        "Basic": [
+            [ "Ah, the distracting thoughts have quieted down." ]
+        ]
+    },
+    "RevengeDrive": {
+        "Basic": [
+            [ "If so much as touch our hull, they'll regret it." ]
+        ]
+    },
+    "ShieldMemory": {
+        "Basic": [
+            [ "If only this shield memory kept my midshield.", "eyesclosed" ]
+        ]
+    },
+    "StunCalibrator": {
+        "Basic": [
+            [ "Time for some nonlethal pacification.", "smile" ]
+        ]
+    },
+    "ThermoReactor": {
+        "Basic": [ [
+            {"Ix": [ "Drake, I support nuclear energy, but did you even set up the cooling?", "squint" ] },
+            {"Drake": [ "We can take the heat." ] }
+        ] ]
+    },
+    "TideRunner": {
+        "Basic": [
+            [ "How many trees had to die for this ship?", "sad" ]
+        ]
+    },
+    "HealingCrystals": {
+        "Basic": [
+            [ "Ooh, clear quartz!", "smile" ],
+            [ "Ooh, rose quartz!", "smile" ],
+            [ "Ooh, amethyst!", "smile" ],
+            [ "This one's sodalite!", "smile" ],
+            [ "This one's jasper!", "smile" ],
+            [ "Ah, citrine!", "smile" ]
+        ]
+    },
+    "MoralHighGround": {
+        "Basic": [
+            [ "I'm not the one responsible if you hurt yourself.", "eyesclosed" ],
+            [ "Anything that happens after our turn is simply the consequences of your actions.", "eyesclosed" ]
+        ]
+    },
+    "PeacefulProtest": {
+        "Basic": [
+            [ "I won't be the one to cast the first stone." ],
+            [ "If peaceful protest doesn't work, try a forceful protest!" ],
+            [ "You will be given a warning shot. Seems fair." ]
+        ]
+    },
+    "ConservationEffort": {
+        "Basic": [
+            [ "Did you know? Time crystals are a critically endangered specimen!", "reading" ],
+            [ "This specimen is ours to protect." ]
+        ]
     },
 
 
     "CatSummonIx": {
         "CAT": [ [
-            {"Ix": [ "Ah, is someone finally following my lead and trying to act responsibly?", "smile" ]},
-            {"CAT": [ "Zip it.", "squint" ]}
+            {"Ix": [ "Ah, is someone finally following my lead and trying to act responsibly?", "smile" ] },
+            {"CAT": [ "Zip it.", "squint" ] }
         ] ]
     },
-    "CatSummonIWithoutIx": {
+    "CatSummonIxWithoutIx": {
         "CAT": [ [
-            {"CAT": [ "Ix is a nutcase, but he would know what to do here." ]}
+            {"CAT": [ "Ix is a nutcase, but he would know what to do here." ] }
         ] ]
     },
 
@@ -642,5 +900,5 @@
             {"Soggins": [ "Can I go now?" ]},
             {"Ix": [ "Yes." ]}
         ] ]
-    },
+    }
 }

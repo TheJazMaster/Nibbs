@@ -52,7 +52,7 @@ internal class NibbsEventDialogue() : BaseDialogue(
 				],
 				priority = false,
 				requiredScenes = [
-					"TheJazMaster.Nibbs::Nibbs_RunStartFirst_Basic_0"
+					"TheJazMaster.Nibbs::Nibbs_RunStartFirst"
 				],
 				once = true,
 			}},

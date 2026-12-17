@@ -33,6 +33,7 @@ internal abstract class BaseDialogue(string characterType, IFileInfo jsonFile)
 			"Soggins" => "soggins",
 			"Smiff" => "batboy",
 			"Nibbs" => "TheJazMaster.Nibbs::Nibbs",
+			"Ix" => "TheJazMaster.Nibbs::Ix",
 			"Johnson" => "Shockah.Johnson::Johnson",
 			"Nola" => "Mezz.TwosCompany.NolaDeck",
 			"Isabelle" => "Mezz.TwosCompany.IsabelleDeck",
@@ -42,7 +43,7 @@ internal abstract class BaseDialogue(string characterType, IFileInfo jsonFile)
 			"Sorrel" => "Mezz.TwosCompany.SorrelDeck",
 			"Eddie" => "Eddie.EddieDeck",
 			"Tera" => "Teratto.TeraMod.Tera",
-			_ => "crew"
+			_ => name
 		};
 	}
 
@@ -83,8 +84,7 @@ internal abstract class BaseDialogue(string characterType, IFileInfo jsonFile)
 					}
 					else if (kvp.Key == "GreedySwitch") {
 						ret.Add(new GreedySwitch {
-							lines = ConvertToSays((kvp.Value as JArray)!.ToObject<List<object>>()!, key, ref h),
-							banned = [/*ModEntry.Instance.NibbsManager.NibbsCharacter.CharacterType*/characterType]
+							lines = ConvertToSays((kvp.Value as JArray)!.ToObject<List<object>>()!, key, ref h)
 						});
 					}
 					else if (kvp.Key == "Jump") {
@@ -92,12 +92,22 @@ internal abstract class BaseDialogue(string characterType, IFileInfo jsonFile)
 							key = kvp.Value!.ToObject<string>()!
 						});
 					}
+					else if (kvp.Key == "Wait") {
+						ret.Add(new Wait {
+							secs = kvp.Value!.ToObject<double>()
+						});
+					}
+					else if (kvp.Key == "Sound") {
+						ret.Add(new Sound {
+							@event = kvp.Value!.ToObject<string>()!
+						});
+					}
 					else {
 						var lineInfo = (kvp.Value as JArray)!.ToObject<List<string>>()!;
 						ret.Add(new Say {
 							hash = h.ToString(),
 							who = TranslateChar(kvp.Key),
-							flipped = FlipPortrait(TranslateChar(kvp.Key)),
+							flipped = (lineInfo.Count > 2) ? (lineInfo[2] == "f") : FlipPortrait(TranslateChar(kvp.Key)),
 							loopTag = lineInfo.Count > 1 ? lineInfo[1] : "neutral"
 						});
 
@@ -188,7 +198,11 @@ internal abstract class BaseDialogue(string characterType, IFileInfo jsonFile)
 
 				for (int i = 0; i < pairs.Value.Count; i++) {
 
-					string fullKey = advancedKey + (prefix ? "_" + pairs.Key + "_" + i : "");
+					string fullKey = advancedKey;
+					if (prefix) {
+						if (pairs.Key != "Basic") fullKey += $"_{pairs.Key}";
+						if (pairs.Value.Count > 1) fullKey += $"_{i}";
+					}
 
 					StoryNode node = Mutil.DeepCopy(newNodes[key]);
 					node.lines = ConvertToInstructions(pairs.Value[i], fullKey);

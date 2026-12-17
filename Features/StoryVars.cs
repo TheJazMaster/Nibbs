@@ -19,6 +19,8 @@ internal class StoryVarsManager
 	internal static readonly string JustGrazedKey = "JustGrazed";
 	internal static readonly string JustReturnedFromMissingKey = "JustReturnedFromMissing";
 	internal static readonly string SavedStatusWithTimestopKey = "SavedStatusWithTimestop";
+	internal static readonly string BattleTypeKey = "BattleType";
+	internal static readonly string MaxEnergyKey = "MaxEnergy";
 
 
 	public StoryVarsManager() {
@@ -72,6 +74,18 @@ internal class StoryVarsManager
 	private static void StoryNode_Filter_Postfix(ref bool __result, string key, StoryNode n, State s, StorySearch ctx) {
 		if (!__result) return;
 
+		{
+			if (ModData.TryGetModData<BattleType>(n, BattleTypeKey, out var type) && !(s.map.GetCurrent().contents is MapBattle b && b.battleType == type)) {
+				__result = false;
+				return;
+			}
+		}
+		{
+			if (ModData.TryGetModData<int>(n, MaxEnergyKey, out var max) && !(s.route is Combat c && c.energy > max)) {
+				__result = false;
+				return;
+			}
+		}
 		{
 			if (ModData.TryGetModData<bool>(n, JustBacktrackedKey, out var required) &&
 				(!ModData.TryGetModData(s.storyVars, JustBacktrackedKey, out bool present) || required != present)) {
