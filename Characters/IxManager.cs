@@ -67,7 +67,6 @@ public class IxManager
 	internal static IReadOnlyList<Type> IxArtifactTypes { get; } = [
 		typeof(ManifestoArtifact),
 		typeof(TelescopeArtifact),
-		// typeof(RayleighScatteringArtifact),
 		typeof(HealingCrystalsArtifact),
 		typeof(MoralHighGroundArtifact),
 

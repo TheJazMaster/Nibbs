@@ -83,12 +83,12 @@ internal sealed class TelescopeArtifact : Artifact, IRegisterableArtifact
 }
 
 
-internal sealed class RayleighScatteringArtifact : Artifact, IRegisterableArtifact
-{
-	public static void Register(Deck deck, string charname, IModHelper helper, IPluginPackage<IModManifest> package) {
-		IRegisterableArtifact.Register(MethodBase.GetCurrentMethod()!.DeclaringType!, deck, charname, [ArtifactPool.Common], helper, package, out _);
-	}
-}
+// internal sealed class RayleighScatteringArtifact : Artifact, IRegisterableArtifact
+// {
+// 	public static void Register(Deck deck, string charname, IModHelper helper, IPluginPackage<IModManifest> package) {
+// 		IRegisterableArtifact.Register(MethodBase.GetCurrentMethod()!.DeclaringType!, deck, charname, [ArtifactPool.Common], helper, package, out _);
+// 	}
+// }
 
 
 

@@ -113,13 +113,13 @@ public class PrismManager
 		}
 
         public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
-			if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
-				return [
-					SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
-					SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.RIGHT),
-					SetTo1(CopyAttack(attack))
-				];
-			}
+			// if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
+			// 	return [
+			// 		SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
+			// 		SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.RIGHT),
+			// 		SetTo1(CopyAttack(attack))
+			// 	];
+			// }
             return [
 				SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
 				SetTo1(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, Sideways.RIGHT)
@@ -176,13 +176,13 @@ public class PrismManager
 		}
 
 		public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
-			if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
-				return [
-					CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
-					CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.RIGHT),
-					CopyAttack(attack)
-				];
-			}
+			// if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
+			// 	return [
+			// 		CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
+			// 		CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.RIGHT),
+			// 		CopyAttack(attack)
+			// 	];
+			// }
 			return [
 				CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.LEFT),
 				CopyAttack(attack).ApplyModData(SidewaysAttackKey, Sideways.RIGHT)
@@ -224,12 +224,12 @@ public class PrismManager
 
         public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
             bool left = attack.targetPlayer ^ flipped ^ stuff.targetPlayer;
-            if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
-				return [
-					Flip(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, left ? Sideways.LEFT : Sideways.RIGHT),
-					Flip(CopyAttack(attack))
-				];
-			}
+            // if (s.EnumerateAllArtifacts().OfType<RayleighScatteringArtifact>().FirstOrDefault() is not null) {
+			// 	return [
+			// 		Flip(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, left ? Sideways.LEFT : Sideways.RIGHT),
+			// 		Flip(CopyAttack(attack))
+			// 	];
+			// }
 			return [
 				Flip(CopyAttack(attack)).ApplyModData(SidewaysAttackKey, left ? Sideways.LEFT : Sideways.RIGHT),
 			];
