@@ -58,8 +58,6 @@ public sealed class ModEntry : SimpleMod {
 		IxManager = new IxManager(this, package, helper);
 		_ = new StoryVarsManager();
 		_ = new OnStunManager();
-
-        Harmony.PatchAll();
     }
 
 
@@ -75,7 +73,7 @@ public sealed class ModEntry : SimpleMod {
 			},
 			DefaultCardArt = StableSpr.cards_colorless,
 			BorderSprite = borderSprite,
-			Name = AnyLocalizations.Bind(["character", name, "name"]).Localize
+			Name = AnyLocalizations.Bind(["character", name, "name"]).Localize,
 		}).Deck;
 
         foreach (var cardType in cardTypes)
