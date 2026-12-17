@@ -30,7 +30,7 @@ public class IxManager
 
 	internal List<Spr> PrismSprites { get; }
 	internal List<Spr> PerfectPrismSprites { get; }
-	internal Spr MirrorSprite { get; }
+	internal List<Spr> MirrorSprites { get; }
 
 	internal Spr CardBorderUncommon { get; }
 	internal Spr CardBorderRare { get; }
@@ -122,7 +122,11 @@ public class IxManager
 			.TakeWhile(f => f.Exists)
 			.Select(f => helper.Content.Sprites.RegisterSprite(f).Sprite)
 			.ToList();
-		MirrorSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Midrow/Mirror.png")).Sprite;
+		MirrorSprites = Enumerable.Range(1, 100)
+			.Select(i => package.PackageRoot.GetRelativeFile($"Sprites/Midrow/Mirror{i}.png"))
+			.TakeWhile(f => f.Exists)
+			.Select(f => helper.Content.Sprites.RegisterSprite(f).Sprite)
+			.ToList();
 
 		CardBorderUncommon = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Characters/Ix/IxCardBorderUncommon.png")).Sprite;
 		CardBorderRare = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("Sprites/Characters/Ix/IxCardBorderRare.png")).Sprite;

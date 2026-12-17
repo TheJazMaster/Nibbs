@@ -90,7 +90,10 @@ public class PrismManager
 		public override string GetDialogueTag() => refractor.GetDialogueTag();
     }
 
-	public abstract class RefractorStats {
+	public abstract class RefractorStats
+	{
+		public double animDuration;
+		public double animOffset;
 
 		public abstract List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff);
 		public abstract bool DestroyAfter(State s, Combat c, in AAttack attack, StuffBase stuff);
@@ -100,12 +103,20 @@ public class PrismManager
         public abstract void Render(G g, Vec v, StuffBase stuff);
         public abstract List<Tooltip> GetTooltips(StuffBase stuff);
 		public abstract string GetDialogueTag();
+		internal static (int, double) GetPrismAnimationProgress(double time, double duration, double cutoff, double steepness, int sprCount, int cycles) {
+			// A nice curve, normalized to [-1, 1]
+			double progress = Math.Atan(steepness*(time % duration - duration/2)) * 2 / Math.PI;
+			// Extend the curve, clamp what goes over and stretch to [0, 1/cycles]
+			progress = (Math.Clamp(progress/cutoff, -1, 1) + 1) / (2*cycles);
+			// Add a fraction based on which cycle this is
+			progress += ((int)(time/duration % cycles)) * (1.0/cycles);
+			// Return nearest valid integer for frame number
+			return ((int)((progress * sprCount + 0.5) % sprCount), progress % 1);
+		}
     }
 
 	public class Prism : RefractorStats
 	{
-		public double animDuration;
-		public double animOffset;
 
 		public Prism() {
 			animDuration = BaseAnimDuration * (0.85 + Mutil.NextRand()*0.3);
@@ -140,19 +151,9 @@ public class PrismManager
 		private const double Steepness = 1.04;
 		private List<Spr> GetSprs() => IxManager.PrismSprites;
 
-		internal static (int, double) GetPrismAnimationProgress(double time, double duration, double cutoff, double steepness, int sprCount, int cycles) {
-			// A nice curve, normalized to [-1, 1]
-			double progress = Math.Atan(steepness*(time % duration - duration/2)) * 2 / Math.PI;
-			// Extend the curve, clamp what goes over and stretch to [0, 1/cycles]
-			progress = (Math.Clamp(progress/cutoff, -1, 1) + 1) / (2*cycles);
-			// Add a fraction based on which cycle this is
-			progress += ((int)(time/duration % cycles)) * (1.0/cycles);
-			// Return nearest valid integer for frame number
-			return ((int)((progress * sprCount + 0.5) % sprCount), progress % 1);
-		}
 		public override void Render(G g, Vec v, StuffBase stuff)
 		{
-			(int animationFrame, _) = GetPrismAnimationProgress(g.time, animDuration, Cutoff, Steepness, GetSprs().Count, 2);
+			(int animationFrame, _) = GetPrismAnimationProgress(g.time + animOffset*animDuration, animDuration, Cutoff, Steepness, GetSprs().Count, 2);
 			stuff.DrawWithHilight(g, GetSprs()[animationFrame], v + stuff.GetOffset(g));
 		}
 
@@ -200,7 +201,7 @@ public class PrismManager
 		private List<Spr> GetSprs() => IxManager.PerfectPrismSprites;
 		public override void Render(G g, Vec v, StuffBase stuff)
 		{
-			(int animationFrame, double progress) = GetPrismAnimationProgress(g.time, animDuration, Cutoff, Steepness, GetSprs().Count, 1);
+			(int animationFrame, double progress) = GetPrismAnimationProgress(g.time + animOffset*animDuration, animDuration, Cutoff, Steepness, GetSprs().Count, 1);
 			double progressSquared = progress-0.5; progressSquared *= progressSquared*4;
 			Glow.Draw(g.boxes.Last().rect.xy + stuff.GetGetRect().CenterOffset() - new Vec(0, 1), 40 - 5*progressSquared, glowColor.gain(0.3));
 			stuff.DrawWithHilight(g, GetSprs()[animationFrame], v + stuff.GetOffset(g));
@@ -221,6 +222,11 @@ public class PrismManager
 	public class Mirror : RefractorStats
 	{
         public bool flipped;
+
+		public Mirror() {
+			animDuration = BaseAnimDuration * (0.85 + Mutil.NextRand()*0.3);
+			animOffset = Mutil.NextRand();
+		}
 
         public override List<CardAction>? Refract(State s, Combat c, in AAttack attack, StuffBase stuff) {
             bool left = attack.targetPlayer ^ flipped ^ stuff.targetPlayer;
@@ -249,9 +255,14 @@ public class PrismManager
 
 		public override Spr? GetIcon(StuffBase stuff) => flipped ? IxManager.MirrorIconFlipped : IxManager.MirrorIcon;
 
+		private const double BaseAnimDuration = 5;
+		private const double Cutoff = .55;
+		private const double Steepness = 1;
+		private static List<Spr> GetSprs() => IxManager.MirrorSprites;
 		public override void Render(G g, Vec v, StuffBase stuff)
 		{
-			stuff.DrawWithHilight(g, IxManager.MirrorSprite, v + stuff.GetOffset(g), flipped, stuff.targetPlayer);
+			(int animationFrame, _) = GetPrismAnimationProgress(g.time + animOffset*animDuration, animDuration, Cutoff, Steepness, GetSprs().Count, 2);
+			stuff.DrawWithHilight(g, GetSprs()[animationFrame], v + stuff.GetOffset(g), flipped, stuff.targetPlayer);
 		}
 
 		public override List<Tooltip> GetTooltips(StuffBase stuff) => [
