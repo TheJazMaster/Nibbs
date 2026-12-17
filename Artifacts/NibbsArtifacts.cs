@@ -98,7 +98,7 @@ internal sealed class EyeOfCobaArtifact : Artifact, IRegisterableArtifact
 internal sealed class GalacticNewsCoverageArtifact : Artifact, IRegisterableArtifact
 {
 	public bool active = false;
-	private static readonly int threshold = 5;
+	private static readonly int threshold = 7;
 	public static Spr activeSprite;
 	public static Spr inactiveSprite;
 

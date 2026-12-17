@@ -138,7 +138,7 @@
             },
             "GalacticNewsCoverage": {
                 "name": "CHANNEL 7 COVERAGE",
-                "description": "Upon reaching 5 <c=status>BACKFLIP</c>, lose 5 backflip, gain 1 <c=status>TABLE FLIP</c> and convert all current and future backflip to <c=status>TEMP SHIELD</c>."
+                "description": "Upon reaching 7 <c=status>BACKFLIP</c>, lose 7 backflip, gain 1 <c=status>TABLE FLIP</c> and convert all current and future backflip to <c=status>TEMP SHIELD</c>."
             },
             "EternalFlame": {
                 "name": "ETERNAL FLAME",
